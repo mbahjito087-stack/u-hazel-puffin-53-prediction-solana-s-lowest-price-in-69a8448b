@@ -24,9 +24,19 @@ Running it twice produces byte-identical output.
 
 import os
 
+# Key levels from the verified 24h data: $58.76 is the nearby floor (the
+# low of the last 24 hours, the only support under spot), and $60.00 is
+# the ceiling that rejected price twice. A break of the floor opens the
+# way down to the next resting bids near the $57.40 call.
+SUPPORT_5876 = 58.76
+RESISTANCE_6000 = 60.00
+
 # The call: one exact price, one concrete reason.
 PRICE_USD = "57.40"
-REASON = "rejected twice at $60, the $58.76 low gets retested and breaks"
+REASON = (
+    "rejected twice at ${res:g}, the ${sup:.2f} low gets retested and breaks"
+    .format(res=RESISTANCE_6000, sup=SUPPORT_5876)
+)
 
 ENTRY_LINE = (
     "SOL's lowest price in the next 24 hours: ${price} \u2014 {reason}."
